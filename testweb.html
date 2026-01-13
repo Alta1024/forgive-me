@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click Me 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .click-prompt {
+            font-size: 2em;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            animation: pulse 2s ease-in-out infinite;
+            transition: opacity 0.5s ease;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px 40px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+            max-width: 80%;
+        }
+
+        .container.show {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: all;
+        }
+
+        .note {
+            font-size: 3em;
+            color: #2d3436;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hearts {
+            font-size: 2.5em;
+            margin: 15px 0;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .subtext {
+            font-size: 1.2em;
+            color: #636e72;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+
+        .sparkle {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.8);
+            animation: sparkle 4s linear infinite;
+            font-size: 1.5em;
+            filter: drop-shadow(0 0 4px rgba(255, 182, 193, 0.7));
+            opacity: 0;
+        }
+
+        .sparkle.show {
+            opacity: 1;
+        }
+
+        @keyframes sparkle {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        .sparkle:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .sparkle:nth-child(2) { left: 30%; animation-delay: 1s; }
+        .sparkle:nth-child(3) { right: 30%; animation-delay: 2s; }
+        .sparkle:nth-child(4) { right: 10%; animation-delay: 3s; }
+    </style>
+</head>
+<body onclick="showMessage()">
+    <div class="sparkle" id="sparkle1">✨</div>
+    <div class="sparkle" id="sparkle2">⭐</div>
+    <div class="sparkle" id="sparkle3">✨</div>
+    <div class="sparkle" id="sparkle4">⭐</div>
+    
+    <div class="click-prompt" id="prompt">click anywhere ✨</div>
+    
+    <div class="container" id="message">
+        <div class="hearts">🌸</div>
+        <div class="note">you're cute</div>
+        <div class="hearts">💕</div>
+        <div class="subtext">yes, you! ☺️</div>
+    </div>
+
+    <script>
+        function showMessage() {
+            document.getElementById('prompt').style.opacity = '0';
+            document.getElementById('message').classList.add('show');
+            
+            // Show sparkles
+            document.getElementById('sparkle1').classList.add('show');
+            document.getElementById('sparkle2').classList.add('show');
+            document.getElementById('sparkle3').classList.add('show');
+            document.getElementById('sparkle4').classList.add('show');
+            
+            // Remove click event after first click
+            document.body.onclick = null;
+        }
+    </script>
+</body>
+</html>
